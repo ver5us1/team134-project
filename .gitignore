@@ -46,3 +46,4 @@ mlartifacts/
 # Data (раскомментируй, если CSV слишком тяжёлый для Git)
 data/raw/*.csv
 data/processed/*.csv
+data/processed/*.parquet
