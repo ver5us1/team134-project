@@ -47,3 +47,6 @@ mlartifacts/
 data/raw/*.csv
 data/processed/*.csv
 data/processed/*.parquet
+
+# Локальные черновики (не пушим)
+notebooks/local/
