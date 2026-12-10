@@ -190,11 +190,13 @@ uv run jupyter lab
 | Владислав | линейная регрессия с L1-лоссом | весь 2025 | 4.450 | 8.768 (`lag_168`) |
 | Николай | CatBoost + Optuna | 2025 H2 | 2.534 | 2.603 (`lag_24`) |
 | Николай | Lasso V3 | 2025 H2 | 5.500 | 2.603 (`lag_24`) |
+| Даниил | HuberRegressor | весь 2025 | 4.472 | 4.839 (`lag_24`) |
 
 > Цифры сравнимы только внутри одного тестового окна. У Николая тест — второе полугодие 2025
 > (средняя цена 7.09 против 14.14 за весь год), поэтому его MAE ниже. На H2 медианная линейная
 > регрессия на наших признаках даёт MAE 2.467 — то есть CatBoost обходит суточный бейзлайн
-> совсем немного.
+> совсем немного. У Владислава и Даниила тест — полный 2025, и оба используют
+> робастный/MAE-лосс: 4.450 и 4.472 против `lag_24` 4.839 — это честное улучшение.
 
 ---
 
@@ -208,6 +210,7 @@ uv run jupyter lab
 | `eda_ruslan.ipynb` | Руслан Танташев | EDA |
 | `eda_vladislav.ipynb` | Владислав Бунтин | EDA |
 | `ML_nikolay_davydov.ipynb` | Николай Давыдов | бейзлайны, Linear/Ridge/Lasso, KNN, CatBoost, GridSearchCV, walk-forward |
+| `daniil_checkpoint3.ipynb` | Даниил Крамсков | бейзлайны, LinearRegression, HuberRegressor, TimeSeriesSplit |
 | `vladislav_models_2025_final.ipynb` | Владислав Бунтин | ML-модели, KNN |
 | `Ruslan_checkpoint3.ipynb` | Руслан Танташев | минимальное решение чекпоинта 3: недельный бейзлайн + LinearRegression |
 
@@ -232,6 +235,7 @@ team134-project/
 │   ├── eda_davydov.ipynb
 │   ├── eda_ruslan.ipynb
 │   ├── eda_vladislav.ipynb
+│   ├── daniil_checkpoint3.ipynb
 │   ├── ML_nikolay_davydov.ipynb
 │   ├── vladislav_models_2025_final.ipynb
 │   └── Ruslan_checkpoint3.ipynb
