@@ -87,12 +87,15 @@ cp .env.example .env
 Содержимое `.env`:
 
 ```dotenv
-DB_HOST=адрес_сервера
+DB_HOST=127.0.0.1
 DB_PORT=5432
 DB_NAME=team134_db
-DB_USER=team134_user
+DB_USER=team_ro
 DB_PASSWORD=ваш_пароль
 ```
+
+> `DB_HOST=127.0.0.1`, потому что база доступна только через SSH-туннель `db134`
+> (см. раздел 4). Адрес сервера и пароль запросите у капитана команды.
 
 > `.env` добавлен в `.gitignore` и содержит секреты. **Не коммитьте его.**
 > В репозитории хранится только безопасный шаблон `.env.example`.
@@ -101,21 +104,29 @@ DB_PASSWORD=ваш_пароль
 
 ## 4. Подключение к базе данных
 
+Прямое подключение к серверу закрыто. Сначала поднимите SSH-туннель:
+
+```bash
+ssh -N db134
+```
+
+Конфигурация `Host db134` и доступ — в README, раздел «Быстрый старт».
+
 Параметры подключения:
 
 | Параметр | Значение |
 |----------|----------|
 | СУБД | PostgreSQL 16 |
-| Host | `***.***.***.***` |
+| Host | `127.0.0.1` (после туннеля) |
 | Port | `5432` |
 | Database | `team134_db` |
-| User | `team134_user` |
+| User | `team_ro` (только чтение) |
 | Таблица с данными | `afrr_prices` |
 
 ### 4.1. Проверка подключения
 
 ```bash
-python src/data/test_connection.py
+uv run python -m src.data.test_connection
 ```
 
 Скрипт `src/data/test_connection.py`:
@@ -187,7 +198,7 @@ print(df.head())
 | `Файл .env не найден` | Выполните `cp .env.example .env` в корне проекта |
 | `не заполнены переменные` | Проверьте, что в `.env` заданы все `DB_*` переменные |
 | `password authentication failed` | Неверный `DB_PASSWORD` |
-| `Connection refused` / `timeout` | Неверные `DB_HOST`/`DB_PORT` или нет доступа к сети/VPN |
+| `Connection refused` на `127.0.0.1:5432` | Не поднят SSH-туннель — выполните `ssh -N db134` |
 | `ModuleNotFoundError: dotenv` | Выполните `uv add python-dotenv` и повторите `uv sync` |
 | `ModuleNotFoundError: src` | Запускайте команды из корня проекта через `uv run python -m ...` |
 
