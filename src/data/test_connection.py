@@ -1,9 +1,12 @@
 import os
 import sys
+
+from dotenv import load_dotenv
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
-from dotenv import load_dotenv
+
 from src.data.db import get_db_engine
+
 
 def test_connection():
     print("🔍 Проверка подключения к базе данных...\n")
@@ -11,7 +14,10 @@ def test_connection():
     # 1. Проверяем, существует ли .env файл
     if not os.path.exists('.env'):
         print("❌ ОШИБКА: Файл .env не найден в корне проекта!")
-        print("👉 Решение: Скопируйте шаблон командой `cp .env.example .env` и заполните его данными.")
+        print(
+            "👉 Решение: Скопируйте шаблон командой `cp .env.example .env` "
+            "и заполните его данными."
+        )
         sys.exit(1)
 
     # 2. Загружаем переменные
@@ -35,7 +41,7 @@ def test_connection():
             avg_price = conn.execute(text("SELECT AVG(target_vwap_up) FROM afrr_prices;")).scalar()
             
             print("✅ УСПЕХ! Подключение установлено.")
-            print(f"�� Таблица 'afrr_prices' найдена.")
+            print("�� Таблица 'afrr_prices' найдена.")
             print(f"📈 Количество строк: {count}")
             print(f"💰 Средняя цена (target_vwap_up): {avg_price:.2f} €/МВт·ч")
             print("\n🎉 Всё готово к работе!")

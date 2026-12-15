@@ -50,3 +50,11 @@ data/processed/*.parquet
 
 # Локальные черновики (не пушим)
 notebooks/local/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env.prod
