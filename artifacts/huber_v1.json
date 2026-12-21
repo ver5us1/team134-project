@@ -1,0 +1,42 @@
+{
+  "version": "huber_v1",
+  "name": "HuberRegressor",
+  "target": "target_vwap_up",
+  "features": [
+    "lag_24",
+    "lag_168",
+    "hour",
+    "dow",
+    "month",
+    "is_weekend",
+    "consumption",
+    "wind",
+    "solar",
+    "nuclear",
+    "temperature",
+    "exchange_net_export",
+    "residual_load"
+  ],
+  "metrics": {
+    "mae": 4.5177191084647585,
+    "rmse": 13.97140289783357,
+    "wape": 31.946268402019207
+  },
+  "params": {
+    "alpha": 1.0,
+    "epsilon": 1.35,
+    "max_iter": 10000
+  },
+  "train": {
+    "rows": 14906,
+    "start": "2023-04-20T22:00:00+00:00",
+    "end": "2024-12-31T23:00:00+00:00"
+  },
+  "test": {
+    "rows": 8760,
+    "start": "2025-01-01T00:00:00+00:00",
+    "end": "2025-12-31T23:00:00+00:00"
+  },
+  "data_source": "data/seed/afrr_prices.csv.gz",
+  "trained_at": "2026-12-15T10:53:03.440772+00:00"
+}
